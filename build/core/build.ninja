@@ -77,10 +77,66 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 build cmake_object_order_depends_target_cbr2: phony || cmake_object_order_depends_target_cbr2_mysofa
 
+build core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/acoustics.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/ambisonics.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/analysis.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/analysis.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/analysis.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/audiofile.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/capture.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/capture.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/capture.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/convolver.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/convolver.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/convolver.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/edit.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/edit.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/edit.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
 build core/CMakeFiles/cbr2.dir/src/fft.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/fft.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/fft.cpp.o.d
-  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
   INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
@@ -88,7 +144,55 @@ build core/CMakeFiles/cbr2.dir/src/fft.cpp.o: CXX_COMPILER__cbr2_unscanned_Relea
 build core/CMakeFiles/cbr2.dir/src/filters.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/filters.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/filters.cpp.o.d
-  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/hrtf.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/json.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/json.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/json.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/receiver.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/receiver.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/receiver.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/room_render.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/room_render.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/room_render.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/room_sim.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
+build core/CMakeFiles/cbr2.dir/src/spectral.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/spectral.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/spectral.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
   INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
@@ -101,7 +205,7 @@ build core/CMakeFiles/cbr2.dir/src/filters.cpp.o: CXX_COMPILER__cbr2_unscanned_R
 #############################################
 # Link the static library core/libcbr2.a
 
-build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o || core/libcbr2_mysofa.a
+build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o core/CMakeFiles/cbr2.dir/src/capture.cpp.o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o core/CMakeFiles/cbr2.dir/src/edit.cpp.o core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o core/CMakeFiles/cbr2.dir/src/json.cpp.o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o || core/libcbr2_mysofa.a
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   POST_BUILD = :
@@ -221,9 +325,73 @@ build core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o: CXX_COMPILER__cbr2-tests_
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
 
+build core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_acoustics.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_analysis.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_audiofile.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_capture.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_convolver.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_edit.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
 build core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_fft.cpp || cmake_object_order_depends_target_cbr2-tests
   DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_json.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_room.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o.d
   FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
   INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
@@ -237,7 +405,7 @@ build core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o: CXX_COMPILER__cbr2-te
 #############################################
 # Link the executable core/cbr2-tests
 
-build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
@@ -245,6 +413,40 @@ build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles
   PRE_LINK = :
   TARGET_FILE = core/cbr2-tests
   TARGET_PDB = cbr2-tests.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target cbr2-bench-convolver
+
+
+#############################################
+# Order-only phony target for cbr2-bench-convolver
+
+build cmake_object_order_depends_target_cbr2-bench-convolver: phony || cmake_object_order_depends_target_cbr2 cmake_object_order_depends_target_cbr2_mysofa
+
+build core/CMakeFiles/cbr2-bench-convolver.dir/tools/cbr2-bench-convolver.cpp.o: CXX_COMPILER__cbr2-bench-convolver_unscanned_Release /home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp || cmake_object_order_depends_target_cbr2-bench-convolver
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-bench-convolver.dir/tools/cbr2-bench-convolver.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-bench-convolver.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-bench-convolver.dir/tools
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target cbr2-bench-convolver
+
+
+#############################################
+# Link the executable core/cbr2-bench-convolver
+
+build core/cbr2-bench-convolver: CXX_EXECUTABLE_LINKER__cbr2-bench-convolver_Release core/CMakeFiles/cbr2-bench-convolver.dir/tools/cbr2-bench-convolver.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+  FLAGS = -O3 -DNDEBUG
+  LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
+  OBJECT_DIR = core/CMakeFiles/cbr2-bench-convolver.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = core/cbr2-bench-convolver
+  TARGET_PDB = cbr2-bench-convolver.dbg
 
 
 #############################################
@@ -274,6 +476,8 @@ build core/rebuild_cache: phony core/CMakeFiles/rebuild_cache.util
 
 build cbr2: phony core/libcbr2.a
 
+build cbr2-bench-convolver: phony core/cbr2-bench-convolver
+
 build cbr2-tests: phony core/cbr2-tests
 
 build cbr2_mysofa: phony core/libcbr2_mysofa.a
@@ -297,7 +501,7 @@ build all: phony core/all
 #############################################
 # Folder: /home/user/cb-reflection/build/core/core
 
-build core/all: phony core/libcbr2.a core/libcbr2_mysofa.a core/cbr2-tests
+build core/all: phony core/libcbr2.a core/libcbr2_mysofa.a core/cbr2-tests core/cbr2-bench-convolver
 
 # =============================================================================
 # Built-in targets

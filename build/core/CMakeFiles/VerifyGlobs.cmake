@@ -5,8 +5,21 @@ cmake_policy(SET CMP0009 NEW)
 # CBR2_SOURCES at core/CMakeLists.txt:2 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/src/*.cpp")
 set(OLD_GLOB
+  "/home/user/cb-reflection/core/src/acoustics.cpp"
+  "/home/user/cb-reflection/core/src/ambisonics.cpp"
+  "/home/user/cb-reflection/core/src/analysis.cpp"
+  "/home/user/cb-reflection/core/src/audiofile.cpp"
+  "/home/user/cb-reflection/core/src/capture.cpp"
+  "/home/user/cb-reflection/core/src/convolver.cpp"
+  "/home/user/cb-reflection/core/src/edit.cpp"
   "/home/user/cb-reflection/core/src/fft.cpp"
   "/home/user/cb-reflection/core/src/filters.cpp"
+  "/home/user/cb-reflection/core/src/hrtf.cpp"
+  "/home/user/cb-reflection/core/src/json.cpp"
+  "/home/user/cb-reflection/core/src/receiver.cpp"
+  "/home/user/cb-reflection/core/src/room_render.cpp"
+  "/home/user/cb-reflection/core/src/room_sim.cpp"
+  "/home/user/cb-reflection/core/src/spectral.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")
@@ -17,7 +30,15 @@ endif()
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/tests/*.cpp")
 set(OLD_GLOB
   "/home/user/cb-reflection/core/tests/main.cpp"
+  "/home/user/cb-reflection/core/tests/test_acoustics.cpp"
+  "/home/user/cb-reflection/core/tests/test_analysis.cpp"
+  "/home/user/cb-reflection/core/tests/test_audiofile.cpp"
+  "/home/user/cb-reflection/core/tests/test_capture.cpp"
+  "/home/user/cb-reflection/core/tests/test_convolver.cpp"
+  "/home/user/cb-reflection/core/tests/test_edit.cpp"
   "/home/user/cb-reflection/core/tests/test_fft.cpp"
+  "/home/user/cb-reflection/core/tests/test_json.cpp"
+  "/home/user/cb-reflection/core/tests/test_room.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")
@@ -27,6 +48,7 @@ endif()
 # CBR2_TOOLS at core/CMakeLists.txt:43 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/tools/*.cpp")
 set(OLD_GLOB
+  "/home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")

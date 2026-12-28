@@ -1,15 +1,93 @@
 [
 {
   "directory": "/home/user/cb-reflection/build/core",
-  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -o core/CMakeFiles/cbr2.dir/src/fft.cpp.o -c /home/user/cb-reflection/core/src/fft.cpp",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o -c /home/user/cb-reflection/core/src/acoustics.cpp",
+  "file": "/home/user/cb-reflection/core/src/acoustics.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o -c /home/user/cb-reflection/core/src/ambisonics.cpp",
+  "file": "/home/user/cb-reflection/core/src/ambisonics.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o -c /home/user/cb-reflection/core/src/analysis.cpp",
+  "file": "/home/user/cb-reflection/core/src/analysis.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/analysis.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o -c /home/user/cb-reflection/core/src/audiofile.cpp",
+  "file": "/home/user/cb-reflection/core/src/audiofile.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/capture.cpp.o -c /home/user/cb-reflection/core/src/capture.cpp",
+  "file": "/home/user/cb-reflection/core/src/capture.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/capture.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o -c /home/user/cb-reflection/core/src/convolver.cpp",
+  "file": "/home/user/cb-reflection/core/src/convolver.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/convolver.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/edit.cpp.o -c /home/user/cb-reflection/core/src/edit.cpp",
+  "file": "/home/user/cb-reflection/core/src/edit.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/edit.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/fft.cpp.o -c /home/user/cb-reflection/core/src/fft.cpp",
   "file": "/home/user/cb-reflection/core/src/fft.cpp",
   "output": "core/CMakeFiles/cbr2.dir/src/fft.cpp.o"
 },
 {
   "directory": "/home/user/cb-reflection/build/core",
-  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -o core/CMakeFiles/cbr2.dir/src/filters.cpp.o -c /home/user/cb-reflection/core/src/filters.cpp",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/filters.cpp.o -c /home/user/cb-reflection/core/src/filters.cpp",
   "file": "/home/user/cb-reflection/core/src/filters.cpp",
   "output": "core/CMakeFiles/cbr2.dir/src/filters.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o -c /home/user/cb-reflection/core/src/hrtf.cpp",
+  "file": "/home/user/cb-reflection/core/src/hrtf.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/json.cpp.o -c /home/user/cb-reflection/core/src/json.cpp",
+  "file": "/home/user/cb-reflection/core/src/json.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/json.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o -c /home/user/cb-reflection/core/src/receiver.cpp",
+  "file": "/home/user/cb-reflection/core/src/receiver.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/receiver.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o -c /home/user/cb-reflection/core/src/room_render.cpp",
+  "file": "/home/user/cb-reflection/core/src/room_render.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/room_render.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o -c /home/user/cb-reflection/core/src/room_sim.cpp",
+  "file": "/home/user/cb-reflection/core/src/room_sim.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation -o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o -c /home/user/cb-reflection/core/src/spectral.cpp",
+  "file": "/home/user/cb-reflection/core/src/spectral.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/spectral.cpp.o"
 },
 {
   "directory": "/home/user/cb-reflection/build/core",
@@ -79,8 +157,62 @@
 },
 {
   "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o -c /home/user/cb-reflection/core/tests/test_acoustics.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_acoustics.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o -c /home/user/cb-reflection/core/tests/test_analysis.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_analysis.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o -c /home/user/cb-reflection/core/tests/test_audiofile.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_audiofile.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o -c /home/user/cb-reflection/core/tests/test_capture.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_capture.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o -c /home/user/cb-reflection/core/tests/test_convolver.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_convolver.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o -c /home/user/cb-reflection/core/tests/test_edit.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_edit.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
   "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o -c /home/user/cb-reflection/core/tests/test_fft.cpp",
   "file": "/home/user/cb-reflection/core/tests/test_fft.cpp",
   "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o -c /home/user/cb-reflection/core/tests/test_json.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_json.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o -c /home/user/cb-reflection/core/tests/test_room.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_room.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-bench-convolver.dir/tools/cbr2-bench-convolver.cpp.o -c /home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp",
+  "file": "/home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp",
+  "output": "core/CMakeFiles/cbr2-bench-convolver.dir/tools/cbr2-bench-convolver.cpp.o"
 }
 ]
