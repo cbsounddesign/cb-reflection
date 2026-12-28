@@ -42,8 +42,29 @@ RoomSpec::RoomSpec()
               findMaterial ("wood_floor"), findMaterial ("plaster") };
 }
 
+std::array<Material, kNumFaces> RoomSpec::effectiveFaces() const
+{
+    auto f = faces;
+    const double amt = clampv (furnishing, 0.0, 1.0);
+    if (amt <= 0.0) return f;
+    // equivalent absorption / scattering of furniture, people and clutter in front of a surface
+    static constexpr BandArray furnAbs  { 0.10, 0.16, 0.26, 0.36, 0.44, 0.50, 0.52, 0.54, 0.55 };
+    static constexpr BandArray furnScat { 0.25, 0.35, 0.50, 0.65, 0.75, 0.80, 0.82, 0.84, 0.85 };
+    static constexpr double share[kNumFaces] { 0.45, 0.45, 0.45, 0.45, 1.0, 0.12 };
+    for (int i = 0; i < kNumFaces; ++i)
+        for (int b = 0; b < kNumBands; ++b)
+        {
+            const double k = amt * share[i];
+            auto& a = f[(size_t) i].absorption[(size_t) b]; auto& sc = f[(size_t) i].scattering[(size_t) b];
+            a = a + (1.0 - a) * k * furnAbs[(size_t) b];
+            sc = sc + (1.0 - sc) * k * furnScat[(size_t) b];
+        }
+    return f;
+}
+
 void sanitizeScene (RoomSpec& r, SourceSpec& s, ListenerSpec& l)
 {
+    r.furnishing = sanitize (r.furnishing, 0.0, 1.0, 0.0);
     r.size = { sanitize (r.size.x, kMinRoomDim, kMaxRoomDim, 5.0), sanitize (r.size.y, kMinRoomDim, kMaxRoomDim, 6.0), sanitize (r.size.z, kMinRoomDim, kMaxRoomDim, 2.8) };
     for (auto& f : r.faces) f = sanitizeMaterial (f);
     r.air = sanitizeAir (r.air);
@@ -235,7 +256,8 @@ std::shared_ptr<RoomResponse> simulateRoom (RoomSpec room, SourceSpec source, Li
     sanitizeScene (room, source, listener);
     auto res = std::make_shared<RoomResponse>();
     res->room = room; res->source = source; res->listenerPos = listener.position;
-    res->stats = shoeboxStats (room.size, room.faces, room.air);
+    const auto faces = room.effectiveFaces();
+    res->stats = shoeboxStats (room.size, faces, room.air);
     const double c = speedOfSound (room.air);
     res->speedOfSound = c;
     auto cancelled = [&] { return opt.cancel != nullptr && opt.cancel->load (std::memory_order_relaxed); };
@@ -249,8 +271,8 @@ std::shared_ptr<RoomResponse> simulateRoom (RoomSpec room, SourceSpec source, Li
         double sm = 0;
         for (int b = 0; b < kNumBands; ++b)
         {
-            sc.alpha[f][b] = clampv (room.faces[(size_t) f].absorption[(size_t) b], 0.001, 1.0);
-            sc.scat[f][b] = clampv (room.faces[(size_t) f].scattering[(size_t) b], 0.0, 0.99);
+            sc.alpha[f][b] = clampv (faces[(size_t) f].absorption[(size_t) b], 0.001, 1.0);
+            sc.scat[f][b] = clampv (faces[(size_t) f].scattering[(size_t) b], 0.0, 0.99);
             sm += sc.scat[f][b];
         }
         sc.scatMean[f] = clampv (sm / kNumBands, 1e-3, 0.99);
@@ -422,7 +444,7 @@ std::shared_ptr<RoomResponse> simulateRoom (RoomSpec room, SourceSpec source, Li
                 double lambda = 1, A = 0;
                 for (int a = 0; a < 3; ++a) if (n[a] != 0) lambda *= 0.5;
                 for (int fc = 0; fc < kNumFaces; ++fc)
-                    A += areas[fc] * interpolateBands (room.faces[(size_t) fc].absorption, f) * (n[fc / 2] != 0 ? 1.0 : 0.5);
+                    A += areas[fc] * interpolateBands (faces[(size_t) fc].absorption, f) * (n[fc / 2] != 0 ? 1.0 : 0.5);
                 RoomMode m; m.nx = nx; m.ny = ny; m.nz = nz;
                 m.omega = kTwoPi * f;
                 m.delta = (c * A / (8.0 * V) + 0.5 * c * interpolateBands (sc.m, f)) / interpolateBands (room.decayTrim, f);

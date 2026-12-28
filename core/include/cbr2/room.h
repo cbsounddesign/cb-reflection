@@ -39,6 +39,12 @@ struct RoomSpec
     std::array<Material, kNumFaces> faces;             // see kNumFaces for the order
     AirConditions air;
     BandArray decayTrim { 1, 1, 1, 1, 1, 1, 1, 1, 1 }; // user T60 multiplier per band on top of the physics
+    /// 0 = bare surfaces, 1 = densely furnished / occupied. Furniture, people and clutter add absorption
+    /// and, above all, scattering to the floor and (less) to the walls – the difference between an
+    /// empty shell and a room somebody lives in.
+    double furnishing = 0.0;
+    /// The surfaces as the simulation sees them (materials with furnishing applied).
+    std::array<Material, kNumFaces> effectiveFaces() const;
     RoomSpec();
 };
 

@@ -11,14 +11,17 @@ set(OLD_GLOB
   "/home/user/cb-reflection/core/src/audiofile.cpp"
   "/home/user/cb-reflection/core/src/capture.cpp"
   "/home/user/cb-reflection/core/src/convolver.cpp"
+  "/home/user/cb-reflection/core/src/design.cpp"
   "/home/user/cb-reflection/core/src/edit.cpp"
   "/home/user/cb-reflection/core/src/fft.cpp"
   "/home/user/cb-reflection/core/src/filters.cpp"
   "/home/user/cb-reflection/core/src/hrtf.cpp"
   "/home/user/cb-reflection/core/src/json.cpp"
+  "/home/user/cb-reflection/core/src/project.cpp"
   "/home/user/cb-reflection/core/src/receiver.cpp"
   "/home/user/cb-reflection/core/src/room_render.cpp"
   "/home/user/cb-reflection/core/src/room_sim.cpp"
+  "/home/user/cb-reflection/core/src/scenes.cpp"
   "/home/user/cb-reflection/core/src/spectral.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
@@ -35,6 +38,7 @@ set(OLD_GLOB
   "/home/user/cb-reflection/core/tests/test_audiofile.cpp"
   "/home/user/cb-reflection/core/tests/test_capture.cpp"
   "/home/user/cb-reflection/core/tests/test_convolver.cpp"
+  "/home/user/cb-reflection/core/tests/test_design.cpp"
   "/home/user/cb-reflection/core/tests/test_edit.cpp"
   "/home/user/cb-reflection/core/tests/test_fft.cpp"
   "/home/user/cb-reflection/core/tests/test_json.cpp"
@@ -49,6 +53,9 @@ endif()
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/tools/*.cpp")
 set(OLD_GLOB
   "/home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp"
+  "/home/user/cb-reflection/core/tools/cbr2-hrtf.cpp"
+  "/home/user/cb-reflection/core/tools/cbr2-render.cpp"
+  "/home/user/cb-reflection/core/tools/cbr2-rooms.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   message("-- GLOB mismatch!")

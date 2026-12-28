@@ -448,3 +448,22 @@ TEST (convolver_swap_stress)
     CHECK (maxDiff (y[0], ref0, from) <= 1.0e-4f * peakOf (ref0));
     CHECK (maxDiff (y[1], ref1, from) <= 1.0e-4f * peakOf (ref1));
 }
+
+TEST (convolver_sixty_four_outputs)
+{
+    ConvolverSetup setup; setup.numInputs = 1; setup.numOutputs = 64;     // 7th-order Ambisonics, with worker
+    const Chans x { noise (20000, 151) };
+    std::vector<ConvolverRoute> routes;
+    std::vector<std::vector<float>> irs;
+    for (int o = 0; o < 64; ++o) { irs.push_back (noise (8300 + 7 * o, 160 + (uint64_t) o, 2500.0)); routes.push_back ({ 0, o, irs.back() }); }
+    Convolver c (setup);
+    c.prepare (9000);
+    c.setKernel (makeConvolverKernel (setup, routes));
+    const auto y = run (c, x, 64, { 512 }, [&] (int) { waitIdle (c); });
+    CHECK (c.underruns() == 0);
+    for (int o : { 0, 31, 63 })
+    {
+        const auto ref = refConvolve (x[0], irs[(size_t) o]);
+        CHECK (maxDiff (y[(size_t) o], ref) <= 1.0e-4f * peakOf (ref));
+    }
+}

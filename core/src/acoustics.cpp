@@ -26,6 +26,7 @@ const std::vector<Material>& materialLibrary()
         mk ("plaster",          "Plaster on masonry",   "Hard",   { 0.01, 0.01, 0.02, 0.02, 0.03, 0.04, 0.05, 0.05, 0.06 }, sPlain),
         mk ("stone",            "Stone / marble",       "Hard",   { 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03 }, sSmooth),
         mk ("rock",             "Natural rock",         "Hard",   { 0.02, 0.02, 0.03, 0.04, 0.05, 0.05, 0.05, 0.06, 0.07 }, { 0.30, 0.40, 0.55, 0.65, 0.75, 0.80, 0.80, 0.80, 0.80 }),
+        mk ("masonry_ornate",   "Old masonry, ornate",  "Hard",   { 0.07, 0.06, 0.05, 0.05, 0.05, 0.06, 0.07, 0.08, 0.09 }, { 0.20, 0.30, 0.40, 0.50, 0.60, 0.62, 0.64, 0.65, 0.65 }),
         mk ("tiles",            "Ceramic tiles",        "Hard",   { 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.03, 0.03 }, sSmooth),
         mk ("linoleum",         "Linoleum on concrete", "Floor",  { 0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.02, 0.02, 0.02 }, sSmooth),
         mk ("wood_floor",       "Wooden floor",         "Floor",  { 0.18, 0.15, 0.11, 0.10, 0.07, 0.06, 0.07, 0.07, 0.08 }, sPlain),

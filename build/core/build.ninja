@@ -125,6 +125,14 @@ build core/CMakeFiles/cbr2.dir/src/convolver.cpp.o: CXX_COMPILER__cbr2_unscanned
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
 
+build core/CMakeFiles/cbr2.dir/src/design.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/design.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/design.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
 build core/CMakeFiles/cbr2.dir/src/edit.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/edit.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/edit.cpp.o.d
@@ -165,6 +173,14 @@ build core/CMakeFiles/cbr2.dir/src/json.cpp.o: CXX_COMPILER__cbr2_unscanned_Rele
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
 
+build core/CMakeFiles/cbr2.dir/src/project.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/project.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/project.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
 build core/CMakeFiles/cbr2.dir/src/receiver.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/receiver.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/receiver.cpp.o.d
@@ -189,6 +205,14 @@ build core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o: CXX_COMPILER__cbr2_unscanned_
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
 
+build core/CMakeFiles/cbr2.dir/src/scenes.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/scenes.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/scenes.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
 build core/CMakeFiles/cbr2.dir/src/spectral.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/spectral.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/spectral.cpp.o.d
@@ -205,7 +229,7 @@ build core/CMakeFiles/cbr2.dir/src/spectral.cpp.o: CXX_COMPILER__cbr2_unscanned_
 #############################################
 # Link the static library core/libcbr2.a
 
-build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o core/CMakeFiles/cbr2.dir/src/capture.cpp.o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o core/CMakeFiles/cbr2.dir/src/edit.cpp.o core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o core/CMakeFiles/cbr2.dir/src/json.cpp.o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o || core/libcbr2_mysofa.a
+build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o core/CMakeFiles/cbr2.dir/src/capture.cpp.o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o core/CMakeFiles/cbr2.dir/src/design.cpp.o core/CMakeFiles/cbr2.dir/src/edit.cpp.o core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o core/CMakeFiles/cbr2.dir/src/json.cpp.o core/CMakeFiles/cbr2.dir/src/project.cpp.o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o core/CMakeFiles/cbr2.dir/src/scenes.cpp.o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o || core/libcbr2_mysofa.a
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   POST_BUILD = :
@@ -365,6 +389,14 @@ build core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o: CXX_COMPILER__c
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
 
+build core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_design.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
 build core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_edit.cpp || cmake_object_order_depends_target_cbr2-tests
   DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o.d
@@ -405,7 +437,7 @@ build core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o: CXX_COMPILER__cbr2-t
 #############################################
 # Link the executable core/cbr2-tests
 
-build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
@@ -448,6 +480,108 @@ build core/cbr2-bench-convolver: CXX_EXECUTABLE_LINKER__cbr2-bench-convolver_Rel
   TARGET_FILE = core/cbr2-bench-convolver
   TARGET_PDB = cbr2-bench-convolver.dbg
 
+# =============================================================================
+# Object build statements for EXECUTABLE target cbr2-hrtf
+
+
+#############################################
+# Order-only phony target for cbr2-hrtf
+
+build cmake_object_order_depends_target_cbr2-hrtf: phony || cmake_object_order_depends_target_cbr2 cmake_object_order_depends_target_cbr2_mysofa
+
+build core/CMakeFiles/cbr2-hrtf.dir/tools/cbr2-hrtf.cpp.o: CXX_COMPILER__cbr2-hrtf_unscanned_Release /home/user/cb-reflection/core/tools/cbr2-hrtf.cpp || cmake_object_order_depends_target_cbr2-hrtf
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-hrtf.dir/tools/cbr2-hrtf.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-hrtf.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-hrtf.dir/tools
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target cbr2-hrtf
+
+
+#############################################
+# Link the executable core/cbr2-hrtf
+
+build core/cbr2-hrtf: CXX_EXECUTABLE_LINKER__cbr2-hrtf_Release core/CMakeFiles/cbr2-hrtf.dir/tools/cbr2-hrtf.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+  FLAGS = -O3 -DNDEBUG
+  LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
+  OBJECT_DIR = core/CMakeFiles/cbr2-hrtf.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = core/cbr2-hrtf
+  TARGET_PDB = cbr2-hrtf.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target cbr2-render
+
+
+#############################################
+# Order-only phony target for cbr2-render
+
+build cmake_object_order_depends_target_cbr2-render: phony || cmake_object_order_depends_target_cbr2 cmake_object_order_depends_target_cbr2_mysofa
+
+build core/CMakeFiles/cbr2-render.dir/tools/cbr2-render.cpp.o: CXX_COMPILER__cbr2-render_unscanned_Release /home/user/cb-reflection/core/tools/cbr2-render.cpp || cmake_object_order_depends_target_cbr2-render
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-render.dir/tools/cbr2-render.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-render.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-render.dir/tools
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target cbr2-render
+
+
+#############################################
+# Link the executable core/cbr2-render
+
+build core/cbr2-render: CXX_EXECUTABLE_LINKER__cbr2-render_Release core/CMakeFiles/cbr2-render.dir/tools/cbr2-render.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+  FLAGS = -O3 -DNDEBUG
+  LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
+  OBJECT_DIR = core/CMakeFiles/cbr2-render.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = core/cbr2-render
+  TARGET_PDB = cbr2-render.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target cbr2-rooms
+
+
+#############################################
+# Order-only phony target for cbr2-rooms
+
+build cmake_object_order_depends_target_cbr2-rooms: phony || cmake_object_order_depends_target_cbr2 cmake_object_order_depends_target_cbr2_mysofa
+
+build core/CMakeFiles/cbr2-rooms.dir/tools/cbr2-rooms.cpp.o: CXX_COMPILER__cbr2-rooms_unscanned_Release /home/user/cb-reflection/core/tools/cbr2-rooms.cpp || cmake_object_order_depends_target_cbr2-rooms
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-rooms.dir/tools/cbr2-rooms.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-rooms.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-rooms.dir/tools
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target cbr2-rooms
+
+
+#############################################
+# Link the executable core/cbr2-rooms
+
+build core/cbr2-rooms: CXX_EXECUTABLE_LINKER__cbr2-rooms_Release core/CMakeFiles/cbr2-rooms.dir/tools/cbr2-rooms.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+  FLAGS = -O3 -DNDEBUG
+  LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
+  OBJECT_DIR = core/CMakeFiles/cbr2-rooms.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = core/cbr2-rooms
+  TARGET_PDB = cbr2-rooms.dbg
+
 
 #############################################
 # Utility command for edit_cache
@@ -478,6 +612,12 @@ build cbr2: phony core/libcbr2.a
 
 build cbr2-bench-convolver: phony core/cbr2-bench-convolver
 
+build cbr2-hrtf: phony core/cbr2-hrtf
+
+build cbr2-render: phony core/cbr2-render
+
+build cbr2-rooms: phony core/cbr2-rooms
+
 build cbr2-tests: phony core/cbr2-tests
 
 build cbr2_mysofa: phony core/libcbr2_mysofa.a
@@ -501,7 +641,7 @@ build all: phony core/all
 #############################################
 # Folder: /home/user/cb-reflection/build/core/core
 
-build core/all: phony core/libcbr2.a core/libcbr2_mysofa.a core/cbr2-tests core/cbr2-bench-convolver
+build core/all: phony core/libcbr2.a core/libcbr2_mysofa.a core/cbr2-tests core/cbr2-bench-convolver core/cbr2-hrtf core/cbr2-render core/cbr2-rooms
 
 # =============================================================================
 # Built-in targets
