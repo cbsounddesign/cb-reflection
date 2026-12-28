@@ -256,8 +256,11 @@ ProjectState ReflectionProcessor::getState() const { const juce::ScopedLock l (s
 void ReflectionProcessor::setState (const ProjectState& s, bool undoable)
 {
     ProjectState n = s; sanitizeProject (n);
+    bool rebuild = true;
     {
         const juce::ScopedLock l (stateLock);
+        ProjectState cmp = n; cmp.mix.mixPercent = state.mix.mixPercent; cmp.mix.outputDb = state.mix.outputDb;
+        rebuild = projectToRecipe (cmp) != projectToRecipe (state) || forceRebuild.exchange (false);
         state = n;
         if (undoable && ! inGesture)
         {
@@ -268,7 +271,7 @@ void ReflectionProcessor::setState (const ProjectState& s, bool undoable)
         else gestureDirty = true;
     }
     pushParamsFromState();
-    requestBuild();
+    if (rebuild) requestBuild();
     changes.sendChangeMessage();
 }
 
@@ -354,6 +357,7 @@ void ReflectionProcessor::setFileIr (AudioBuffer ir, const juce::String& name)
     auto p = std::make_shared<const AudioBuffer> (std::move (ir));
     ProjectState s;
     { const juce::ScopedLock l (stateLock); fileIr = p; s = state; }
+    forceRebuild = true;
     s.source = IrSource::File; s.fileName = toS (name);
     setState (s, true);
 }
@@ -386,7 +390,7 @@ bool ReflectionProcessor::loadHrtf (const juce::File& f, juce::String& error)
     auto set = std::make_shared<HrtfSet>(); std::string err;
     if (! loadSofa ((const uint8_t*) mb.getData(), mb.getSize(), *set, &err)) { error = toJ (err); return false; }
     set->name = toS (f.getFileNameWithoutExtension());
-    builder.setHrtf ("user", set);
+    builder.setHrtf ("user", set); forceRebuild = true;
     auto s = getState(); s.space.hrtf = "user"; s.space.mic = "binaural"; s.space.seed += 1; setState (s);
     return true;
 }

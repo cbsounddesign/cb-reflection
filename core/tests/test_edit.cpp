@@ -45,13 +45,21 @@ double bandT60 (const AudioBuffer& b, int band)
     auto bands = splitOctaveBands (b.ch[0].data(), b.numSamples(), b.sampleRate);
     return schroederT60 (bands[(size_t) band].data() + 480, b.numSamples() - 480, b.sampleRate);
 }
-/// decay time in a narrow band (two cascaded Q = 6 band-passes) around a frequency
+/// decay time in a narrow band (two cascaded Q = 12 band-passes) around a frequency, energy averaged over all channels
 double narrowT60 (const AudioBuffer& b, double hz)
 {
-    std::vector<float> x = b.ch[0];
-    Biquad f1 = Biquad::bandpass (b.sampleRate, hz, 6.0), f2 = f1;
-    f1.processBlock (x.data(), (int) x.size()); f2.processBlock (x.data(), (int) x.size());
-    return schroederT60 (x.data() + 480, (int) x.size() - 480, b.sampleRate);
+    std::vector<float> e ((size_t) b.numSamples(), 0.0f);      // sqrt of the summed energy
+    std::vector<double> acc ((size_t) b.numSamples(), 0.0);
+    for (auto& c : b.ch)
+    {
+        std::vector<float> x = c;
+        Biquad f1 = Biquad::bandpass (b.sampleRate, hz, 12.0), f2 = f1;
+        f1.processBlock (x.data(), (int) x.size()); f2.processBlock (x.data(), (int) x.size());
+        for (size_t i = 0; i < x.size(); ++i) acc[i] += (double) x[i] * x[i];
+    }
+    for (size_t i = 0; i < e.size(); ++i) e[i] = (float) std::sqrt (acc[i]);
+    const int skip = (int) (0.02 * b.sampleRate);
+    return schroederT60 (e.data() + skip, (int) e.size() - skip, b.sampleRate);
 }
 double maxDiff (const AudioBuffer& a, const AudioBuffer& b)
 {
@@ -115,7 +123,7 @@ TEST (edit_decay_scale_does_not_boost_noise_floor)
 
 TEST (edit_band_decay_only_changes_target_band)
 {
-    const AudioBuffer ir = makeIr (1.0, 3.0, 1);
+    const AudioBuffer ir = makeIr (1.0, 3.0, 12);
     EditOp op; op.kind = EditOp::BandDecay; op.bands[4] = 0.5;      // 1 kHz
     const AudioBuffer out = run (ir, op);
     CHECK_NEAR (narrowT60 (out, 1000.0), 0.5, 0.04);   // at the band centre the band weight is 1
@@ -133,6 +141,17 @@ TEST (edit_band_decay_only_changes_target_band)
     CHECK (maxDiff (ir, run (ir, unity)) == 0.0);
     EditOp longer; longer.kind = EditOp::BandDecay; longer.bands[2] = 1.6;   // "more bass reverb"
     CHECK_NEAR (narrowT60 (run (ir, longer), 250.0), 1.6, 0.16);
+}
+
+TEST (edit_band_decay_many_channels)
+{
+    // large layout: takes the bounded-memory path (band split recomputed instead of cached)
+    const AudioBuffer ir = makeIr (1.0, 7.0, 64, 8000);
+    EditOp op; op.kind = EditOp::BandDecay; op.bands[3] = 0.5;      // 500 Hz
+    const AudioBuffer out = run (ir, op);
+    CHECK (out.numChannels() == 64 && allFinite (out));
+    CHECK_NEAR (narrowT60 (out, 500.0), 0.5, 0.04);
+    CHECK_NEAR (narrowT60 (out, 2000.0), 1.0, 0.06);
 }
 
 TEST (edit_segments_sum_to_input)

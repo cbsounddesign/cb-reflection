@@ -6,6 +6,7 @@
 #include "cbr2/convolver.h"
 #include "cbr2/analysis.h"
 #include "cbr2/capture.h"
+#include "cbr2/audiofile.h"
 
 class ReflectionProcessor final : public juce::AudioProcessor, private juce::Thread, private juce::AudioProcessorValueTreeState::Listener
 {
@@ -103,7 +104,7 @@ private:
     std::shared_ptr<const cbr2::AudioBuffer> fileIr, otherFileIr;
     int slot = 0;
     std::vector<cbr2::ProjectState> undoStack; int undoIndex = -1; bool inGesture = false, gestureDirty = false;
-    std::atomic<bool> pushingParams { false }, paramsDirty { false };
+    std::atomic<bool> pushingParams { false }, paramsDirty { false }, forceRebuild { false };
     void applyParamsToState();
 
     cbr2::IrBuilder builder;

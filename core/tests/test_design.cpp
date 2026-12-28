@@ -281,3 +281,37 @@ TEST (design_limits_and_garbage)
         }
     }
 }
+
+TEST (design_long_decay_is_stable)
+{
+    // feedback structures with the longest allowed decay must still decay (loop gain < 1 at every frequency)
+    for (DesignMethod m : { DesignMethod::Fdn, DesignMethod::Spring, DesignMethod::TapeEcho })
+        for (double size : { 0.0, 1.0 })
+        {
+            DesignParams p; p.method = m; p.sampleRate = 16000; p.seconds = 12.0; p.size = size; p.character = 1.0; p.diffusion = 1.0; p.modulation = 1.0;
+            p.t60 = { 30, 30, 30, 30, 30, 30, 30, 30, 30 };
+            const AudioBuffer ir = designIr (p);
+            CHECK (allFinite (ir));
+            const double first = rangeEnergy (ir, 1.0, 3.0), last = rangeEnergy (ir, 9.0, 11.0);
+            CHECK (first > 0 && last < first);
+            CHECK (last > first * 1e-4);        // ... and it is still a long decay (8 s later: -16 dB nominal)
+        }
+}
+
+TEST (design_late_field_is_dense)
+{
+    // the late part of the reverberant methods is Gaussian-like (no sparse or ringing tail): kurtosis ~ 3
+    for (DesignMethod m : { DesignMethod::Fdn, DesignMethod::Noise, DesignMethod::Plate, DesignMethod::Chamber, DesignMethod::Modal })
+    {
+        DesignParams p; p.method = m; p.channels = 1; p.modulation = 0.0;
+        const AudioBuffer ir = designIr (p);
+        const int w = 960; double k = 0; int cnt = 0;
+        for (int s = (int) (0.15 * 48000); s + w < (int) (0.75 * 48000); s += w)
+        {
+            double m2 = 0, m4 = 0;
+            for (int i = s; i < s + w; ++i) { const double v = ir.ch[0][(size_t) i]; m2 += v * v; m4 += v * v * v * v; }
+            k += (m4 / w) / ((m2 / w) * (m2 / w)); ++cnt;
+        }
+        CHECK_NEAR (k / cnt, 3.0, 0.5);
+    }
+}

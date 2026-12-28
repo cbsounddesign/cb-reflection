@@ -53,3 +53,11 @@ target_compile_definitions(CBReflection PUBLIC
 target_link_libraries(CBReflection
   PRIVATE cbr2 CBReflectionData juce::juce_audio_utils juce::juce_audio_devices
   PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags)
+
+# Headless screenshot / smoke-test tool: renders every page of the editor to PNG files.
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+  juce_add_gui_app(cbr-screenshots PRODUCT_NAME "cbr-screenshots")
+  target_sources(cbr-screenshots PRIVATE tools/Screenshots.cpp)
+  target_compile_definitions(cbr-screenshots PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+  target_link_libraries(cbr-screenshots PRIVATE CBReflection cbr2 CBReflectionData juce::juce_audio_utils)
+endif()

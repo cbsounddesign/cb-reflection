@@ -94,3 +94,16 @@
 1716	1851	1798491386523075022	core/cbr2-hrtf	78b1fb45655b3e20
 1716	1855	1798491386529512273	core/cbr2-render	ed2bf484d62e6d7
 1719	1863	1798491386537817347	core/cbr2-rooms	111041fe7d7948a
+1	9	0	/home/user/cb-reflection/build/core/CMakeFiles/cmake.verify_globs	6d8b4f4b781cc1b2
+10	1721	1798491448462509295	core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o	852a9a8dd77d22a9
+10	2366	1798491449106509319	core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o	ccd657361d5caaf7
+2366	2433	1798491449174509321	core/cbr2-tests	7f4722cad059ff72
+1	9	0	/home/user/cb-reflection/build/core/CMakeFiles/cmake.verify_globs	6d8b4f4b781cc1b2
+10	2848	1798491531278512257	core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o	ccd657361d5caaf7
+10	4431	1798491532862512314	core/CMakeFiles/cbr2.dir/src/design.cpp.o	4b859721e85aa47b
+4431	4473	1798491532902512315	core/libcbr2.a	d407ebe2c55bf496
+4473	4525	1798491532959421013	core/cbr2-hrtf	78b1fb45655b3e20
+4473	4539	1798491532973645976	core/cbr2-bench-convolver	d45d865cc8057396
+4473	4548	1798491532982380996	core/cbr2-render	ed2bf484d62e6d7
+4473	4550	1798491532982512318	core/cbr2-tests	7f4722cad059ff72
+4525	4585	1798491533018512319	core/cbr2-rooms	111041fe7d7948a

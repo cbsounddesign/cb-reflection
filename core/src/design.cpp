@@ -589,8 +589,8 @@ Raws renderTape (const P& p, int nRaw)
         Absorb ab = designAbsorb (p.t60, Ts, sr);
         const double c = p.character;
         Biquad hp = Biquad::highpass (sr, 60.0 + 70.0 * c, 0.7071), lp = Biquad::lowpass (sr, std::min (0.45 * sr, 10000.0 - 6500.0 * c), 0.6);
-        Biquad bump = Biquad::peak (sr, 110.0, 0.8, 3.0 * c);
-        const double trim = dbToGain (std::min (0.0, -0.3 - 3.0 * c - ab.magDb (110.0, sr)));   // head bump must not push the loop gain to 1
+        // head bump: only as far as the loop stays below unity gain there (it vanishes for very long decays)
+        Biquad bump = Biquad::peak (sr, 110.0, 0.8, clampv (-0.3 - ab.magDb (110.0, sr), 0.0, 3.0 * c));
         // allpass diffusers: the smear grows with every repeat
         const double apMs[3] = { 2.3, 3.7, 5.9 };
         std::vector<double> apBuf[3]; int apIdx[3] = { 0, 0, 0 };
@@ -611,7 +611,7 @@ Raws renderTape (const P& p, int nRaw)
             double s = 0;
             for (int k = 0; k < 3; ++k)
                 if (hw[k] > 0) s += hw[k] * readFrac (dl, mask, w, std::max (3.0, hf[k] * (Ts + mod)));
-            double y = trim * bump.process (lp.process (hp.process (s * norm)));
+            double y = bump.process (lp.process (hp.process (s * norm)));
             for (int k = 0; k < 3; ++k)
             {
                 auto& b = apBuf[k]; const double old = b[(size_t) apIdx[k]], v = y - apG * old;
