@@ -1,0 +1,7 @@
+/home/user/cb-reflection/build/core/CMakeFiles/edit_cache.dir
+/home/user/cb-reflection/build/core/CMakeFiles/rebuild_cache.dir
+/home/user/cb-reflection/build/core/core/CMakeFiles/cbr2.dir
+/home/user/cb-reflection/build/core/core/CMakeFiles/cbr2_mysofa.dir
+/home/user/cb-reflection/build/core/core/CMakeFiles/cbr2-tests.dir
+/home/user/cb-reflection/build/core/core/CMakeFiles/edit_cache.dir
+/home/user/cb-reflection/build/core/core/CMakeFiles/rebuild_cache.dir

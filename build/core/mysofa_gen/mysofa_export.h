@@ -1,0 +1,2 @@
+#define MYSOFA_EXPORT
+#define MYSOFA_NO_EXPORT

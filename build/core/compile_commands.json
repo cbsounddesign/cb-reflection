@@ -1,0 +1,86 @@
+[
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -o core/CMakeFiles/cbr2.dir/src/fft.cpp.o -c /home/user/cb-reflection/core/src/fft.cpp",
+  "file": "/home/user/cb-reflection/core/src/fft.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/fft.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -o core/CMakeFiles/cbr2.dir/src/filters.cpp.o -c /home/user/cb-reflection/core/src/filters.cpp",
+  "file": "/home/user/cb-reflection/core/src/filters.cpp",
+  "output": "core/CMakeFiles/cbr2.dir/src/filters.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/reader.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hrtf/reader.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hrtf/reader.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/reader.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/superblock.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/superblock.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/superblock.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/superblock.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/dataobject.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/dataobject.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/dataobject.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/dataobject.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/btree.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/btree.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/btree.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/btree.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/fractalhead.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/fractalhead.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/fractalhead.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/fractalhead.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/gunzip.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/gunzip.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/gunzip.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/gunzip.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/gcol.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hdf/gcol.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hdf/gcol.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hdf/gcol.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/check.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hrtf/check.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hrtf/check.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/check.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/spherical.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hrtf/spherical.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hrtf/spherical.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/spherical.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/cc -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -I/home/user/cb-reflection/third_party/libmysofa/src -O3 -DNDEBUG -fPIC -w -o core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/tools.c.o -c /home/user/cb-reflection/third_party/libmysofa/src/hrtf/tools.c",
+  "file": "/home/user/cb-reflection/third_party/libmysofa/src/hrtf/tools.c",
+  "output": "core/CMakeFiles/cbr2_mysofa.dir/__/third_party/libmysofa/src/hrtf/tools.c.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o -c /home/user/cb-reflection/core/tests/main.cpp",
+  "file": "/home/user/cb-reflection/core/tests/main.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o"
+},
+{
+  "directory": "/home/user/cb-reflection/build/core",
+  "command": "/usr/bin/c++ -DCBR2_DATA_DIR=\\\"/home/user/cb-reflection/data\\\" -DCBR2_HAVE_SOFA=1 -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen -O3 -DNDEBUG -std=c++20 -fPIE -o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o -c /home/user/cb-reflection/core/tests/test_fft.cpp",
+  "file": "/home/user/cb-reflection/core/tests/test_fft.cpp",
+  "output": "core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o"
+}
+]
