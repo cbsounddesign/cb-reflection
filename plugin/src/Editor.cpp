@@ -9,7 +9,7 @@
 using namespace cbr2;
 
 namespace {
-juce::String fmtTime (double s) { return s <= 0 ? juce::String ("--") : (s < 1.0 ? juce::String (s * 1000.0, 0) + " ms" : juce::String (s, 2) + " s"); }
+juce::String fmtTime (double s) { return s <= 0 ? juce::String ("--") : (s < 1.0 ? juce::String (juce::roundToInt (s * 1000.0)) + " ms" : juce::String (s, 2) + " s"); }
 juce::String fmtDb (double d) { return std::isfinite (d) ? juce::String (d, 1) + " dB" : juce::String ("--"); }
 }
 

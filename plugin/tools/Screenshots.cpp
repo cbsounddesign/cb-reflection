@@ -19,6 +19,7 @@ public:
         if (args.size() > 1) for (auto& s : cbr2::factoryScenes()) if (juce::String (s.name) == args[1].unquoted()) proc->setState (s.state);
         for (auto& sz : { std::tuple<int, int, const char*> { 1180, 760, "base" }, { 760, 490, "small" }, { 1770, 1140, "large" } })
             for (int p = 0; p < 4; ++p) if (std::get<0> (sz) == 1180 || p == 0) shots.push_back ({ std::get<0> (sz), std::get<1> (sz), std::get<2> (sz), p });
+        shots.push_back ({ 1180, 760, "source", 0, "Source" }); shots.push_back ({ 1180, 760, "listener", 0, "Listener" }); shots.push_back ({ 1180, 760, "air", 0, "Air + decay" });
         startTimer (20);
     }
     void timerCallback() override
@@ -50,10 +51,20 @@ public:
         setApplicationReturnValue (failures);
         quit();
     }
-    void prepareShot() { const auto& s = shots[(size_t) index]; ed->setSize (s.w, s.h); ed->showPage (s.page); }
+    void prepareShot()
+    {
+        const auto& s = shots[(size_t) index]; ed->setSize (s.w, s.h); ed->showPage (s.page);
+        if (s.click != nullptr) clickButton (*ed, s.click);
+    }
+    static bool clickButton (juce::Component& c, const juce::String& text)
+    {
+        if (auto* b = dynamic_cast<juce::Button*> (&c); b != nullptr && b->isVisible() && b->getButtonText().equalsIgnoreCase (text)) { b->triggerClick(); return true; }
+        for (auto* child : c.getChildren()) if (clickButton (*child, text)) return true;
+        return false;
+    }
     void shutdown() override { ed.reset(); proc.reset(); }
 private:
-    struct Shot { int w, h; const char* tag; int page; };
+    struct Shot { int w, h; const char* tag; int page; const char* click = nullptr; };
     std::vector<Shot> shots; juce::File dir;
     std::unique_ptr<ReflectionProcessor> proc; std::unique_ptr<ReflectionEditor> ed;
     int ticks = 0, index = 0, settle = 0, failures = 0;
