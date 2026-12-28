@@ -1,0 +1,119 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    name: Core (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14, windows-2022]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCBR2_BUILD_PLUGIN=OFF -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+  sanitizers:
+    name: Core ${{ matrix.san }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        san: ["address,undefined", "thread"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build zlib1g-dev
+      - run: cmake -S . -B build -G Ninja -DCBR2_BUILD_PLUGIN=OFF -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCBR2_SANITIZE=${{ matrix.san }} -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure --timeout 3000
+
+  fuzz:
+    name: Fuzz (60 s each)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build zlib1g-dev
+      - run: cmake --preset fuzz && cmake --build build/fuzz
+      - run: |
+          for f in build/fuzz/core/fuzz_*; do
+            echo "== $f"; mkdir -p corpus/$(basename $f)
+            $f -max_total_time=60 -max_len=65536 -rss_limit_mb=4096 -detect_leaks=0 corpus/$(basename $f)
+          done
+
+  plugin-linux:
+    name: Plugin (Linux VST3, LV2, app)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build zlib1g-dev libasound2-dev libx11-dev libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libfreetype-dev libfontconfig1-dev xvfb
+      - run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - name: End-to-end processor test
+        run: xvfb-run -a "build/plugin/cbr-plugin-test_artefacts/Release/cbr-plugin-test"
+      - name: Render every page
+        run: xvfb-run -a "build/plugin/cbr-screenshots_artefacts/Release/cbr-screenshots" screenshots
+      - name: pluginval
+        run: |
+          curl -sL https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Linux.zip -o pluginval.zip && unzip -q pluginval.zip
+          xvfb-run -a ./pluginval --strictness-level 8 --validate-in-process --skip-gui-tests "build/plugin/CBReflection_artefacts/Release/VST3/CB Reflection 2.vst3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            build/plugin/CBReflection_artefacts/Release/VST3
+            build/plugin/CBReflection_artefacts/Release/LV2
+            build/plugin/CBReflection_artefacts/Release/Standalone
+            screenshots
+
+  plugin-mac:
+    name: Plugin (macOS AU, VST3, app)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
+      - run: cmake --build build --config Release -- -quiet
+      - name: End-to-end processor test
+        run: "build/plugin/cbr-plugin-test_artefacts/Release/cbr-plugin-test"
+      - name: auval
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "build/plugin/CBReflection_artefacts/Release/AU/CB Reflection 2.component" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx Cbr2 Cbsd
+      - name: pluginval
+        run: |
+          curl -sL https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip -o pluginval.zip && unzip -q pluginval.zip
+          pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --validate-in-process "build/plugin/CBReflection_artefacts/Release/VST3/CB Reflection 2.vst3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: build/plugin/CBReflection_artefacts/Release
+
+  plugin-ios:
+    name: iPad app + AUv3 (build only, unsigned)
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCBR2_BUILD_TESTS=OFF
+      - run: cmake --build build --config Release -- -quiet -sdk iphonesimulator CODE_SIGNING_ALLOWED=NO
+
+  plugin-windows:
+    name: Plugin (Windows VST3, app)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build
+      - run: cmake --build build --config Release --parallel
+      - name: End-to-end processor test
+        run: "& 'build/plugin/cbr-plugin-test_artefacts/Release/cbr-plugin-test.exe'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: build/plugin/CBReflection_artefacts/Release

@@ -28,6 +28,9 @@ if(ZLIB_FOUND AND EXISTS ${CMAKE_SOURCE_DIR}/third_party/libmysofa/src/hrtf/read
     target_compile_options(cbr2_mysofa PRIVATE -w)
     target_link_libraries(cbr2_mysofa PUBLIC m)
   endif()
+  if(CBR2_FUZZ)   # the HDF5 reader has benign integer UB on hostile files; keep hunting for memory errors
+    target_compile_options(cbr2_mysofa PRIVATE -fno-sanitize=undefined)
+  endif()
   target_link_libraries(cbr2 PUBLIC cbr2_mysofa)
   target_compile_definitions(cbr2 PUBLIC CBR2_HAVE_SOFA=1)
 endif()

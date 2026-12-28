@@ -61,3 +61,11 @@ if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
   target_compile_definitions(cbr-screenshots PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
   target_link_libraries(cbr-screenshots PRIVATE CBReflection cbr2 CBReflectionData juce::juce_audio_utils)
 endif()
+
+# End-to-end processor test without a host (audio path, session, automation, loopback measurement).
+if(NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+  juce_add_console_app(cbr-plugin-test PRODUCT_NAME "cbr-plugin-test")
+  target_sources(cbr-plugin-test PRIVATE tools/PluginTest.cpp)
+  target_compile_definitions(cbr-plugin-test PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+  target_link_libraries(cbr-plugin-test PRIVATE CBReflection cbr2 CBReflectionData juce::juce_audio_utils)
+endif()

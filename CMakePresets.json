@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "configurePresets": [
+    { "name": "release", "displayName": "Release (plugin, app, tests)", "generator": "Ninja", "binaryDir": "build/release", "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "core", "displayName": "DSP core only (no JUCE)", "generator": "Ninja", "binaryDir": "build/core", "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "CBR2_BUILD_PLUGIN": "OFF" } },
+    { "name": "asan", "displayName": "Core with AddressSanitizer + UBSan", "generator": "Ninja", "binaryDir": "build/asan", "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CBR2_BUILD_PLUGIN": "OFF", "CBR2_SANITIZE": "address,undefined" } },
+    { "name": "tsan", "displayName": "Core with ThreadSanitizer", "generator": "Ninja", "binaryDir": "build/tsan", "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CBR2_BUILD_PLUGIN": "OFF", "CBR2_SANITIZE": "thread" } },
+    { "name": "fuzz", "displayName": "libFuzzer targets (clang)", "generator": "Ninja", "binaryDir": "build/fuzz", "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "CBR2_BUILD_PLUGIN": "OFF", "CBR2_BUILD_TESTS": "OFF", "CBR2_FUZZ": "ON", "CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++" } },
+    { "name": "mac", "displayName": "macOS universal (AU, VST3, app)", "generator": "Xcode", "binaryDir": "build/mac", "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64", "CMAKE_OSX_DEPLOYMENT_TARGET": "11.0" } },
+    { "name": "ios", "displayName": "iPad (app + AUv3)", "generator": "Xcode", "binaryDir": "build/ios", "cacheVariables": { "CMAKE_SYSTEM_NAME": "iOS", "CMAKE_OSX_DEPLOYMENT_TARGET": "15.0", "CBR2_BUILD_TESTS": "OFF" } }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" }, { "name": "core", "configurePreset": "core" },
+    { "name": "asan", "configurePreset": "asan" }, { "name": "tsan", "configurePreset": "tsan" }, { "name": "fuzz", "configurePreset": "fuzz" }
+  ]
+}

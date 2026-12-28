@@ -18,7 +18,7 @@ public:
         proc->prepareToPlay (48000.0, 512);
         if (args.size() > 1) for (auto& s : cbr2::factoryScenes()) if (juce::String (s.name) == args[1].unquoted()) proc->setState (s.state);
         for (auto& sz : { std::tuple<int, int, const char*> { 1180, 760, "base" }, { 760, 490, "small" }, { 1770, 1140, "large" } })
-            for (int p = 0; p < 4; ++p) if (std::get<0> (sz) == 1180 || p == 0) shots.push_back ({ std::get<0> (sz), std::get<1> (sz), std::get<2> (sz), p });
+            for (int p = 0; p < 4; ++p) shots.push_back ({ std::get<0> (sz), std::get<1> (sz), std::get<2> (sz), p });
         shots.push_back ({ 1180, 760, "source", 0, "Source" }); shots.push_back ({ 1180, 760, "listener", 0, "Listener" }); shots.push_back ({ 1180, 760, "air", 0, "Air + decay" });
         startTimer (20);
     }

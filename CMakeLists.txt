@@ -12,12 +12,17 @@ endif()
 
 option(CBR2_BUILD_PLUGIN "Build the JUCE plugin and app" ON)
 option(CBR2_BUILD_TESTS  "Build core tests and tools" ON)
-option(CBR2_SANITIZE     "address | thread | undefined | realtime" "")
+set(CBR2_SANITIZE "" CACHE STRING "address | thread | undefined | address,undefined")
 option(CBR2_FUZZ         "Build libFuzzer targets (clang)" OFF)
 
 if(CBR2_SANITIZE)
   add_compile_options(-fsanitize=${CBR2_SANITIZE} -fno-omit-frame-pointer -g)
   add_link_options(-fsanitize=${CBR2_SANITIZE})
+endif()
+
+if(CBR2_FUZZ)   # instrument the library too, not only the fuzz drivers
+  add_compile_options(-fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer -g)
+  add_link_options(-fsanitize=address,undefined)
 endif()
 
 add_subdirectory(core)
