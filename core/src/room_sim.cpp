@@ -46,17 +46,22 @@ std::array<Material, kNumFaces> RoomSpec::effectiveFaces() const
 {
     auto f = faces;
     const double amt = clampv (furnishing, 0.0, 1.0);
-    if (amt <= 0.0) return f;
     // equivalent absorption / scattering of furniture, people and clutter in front of a surface
     static constexpr BandArray furnAbs  { 0.10, 0.16, 0.26, 0.36, 0.44, 0.50, 0.52, 0.54, 0.55 };
     static constexpr BandArray furnScat { 0.25, 0.35, 0.50, 0.65, 0.75, 0.80, 0.82, 0.84, 0.85 };
     static constexpr double share[kNumFaces] { 0.45, 0.45, 0.45, 0.45, 1.0, 0.12 };
+    // No real building is rigid at low frequencies: doors, windows, light partitions and ceilings move
+    // and leak. Textbook coefficients of hard finishes (tiles, concrete) ignore that, which makes small
+    // rooms boom for seconds. The share of such elements shrinks as rooms get larger.
+    static constexpr BandArray leak { 0.10, 0.07, 0.04, 0.015, 0, 0, 0, 0, 0 };
+    const double leakAmt = 1.0 / (1.0 + sanitize (size.x * size.y * size.z, 1.0, 1e7, 100.0) / 200.0);
     for (int i = 0; i < kNumFaces; ++i)
         for (int b = 0; b < kNumBands; ++b)
         {
             const double k = amt * share[i];
             auto& a = f[(size_t) i].absorption[(size_t) b]; auto& sc = f[(size_t) i].scattering[(size_t) b];
             a = a + (1.0 - a) * k * furnAbs[(size_t) b];
+            a = std::max (a, leak[(size_t) b] * leakAmt);
             sc = sc + (1.0 - sc) * k * furnScat[(size_t) b];
         }
     return f;
@@ -389,19 +394,41 @@ std::shared_ptr<RoomResponse> simulateRoom (RoomSpec room, SourceSpec source, Li
                 p.bandLog[(size_t) b] += (float) std::min (20.0, 0.5 * k * (p.distance / c - sc.t0));
         }
     }
-    {   // late smoothing (statistical noise of the tracer), window grows with time
-        std::vector<double> pre ((size_t) bins + 1);
-        const int from = clampv ((int) (sc.t2 / res->histBinSec), 0, bins);
+    {   // Late smoothing. The tracer's estimate gets noisy with time: in rooms with little scattering the
+        // late energy is carried by a few rays that kept missing the absorbing surfaces. Left alone this
+        // makes the tail swell and fade by several dB – something real rooms do not do. So divide by the
+        // fitted exponential decay, average the (slowly varying) remainder over a window that grows with
+        // time, and multiply back: unbiased for any decay rate, and early structure stays untouched.
+        std::vector<double> pre ((size_t) bins + 1), ratio ((size_t) bins);
+        // "late" starts once the sound has crossed the room a few times (the field is mixed by then)
+        const int from = clampv (startBin + 1, 0, bins);
+        const int late = from + (int) (3.0 * mfp / c / res->histBinSec);
+        auto halfWidth = [&] (int i) { return (int) (0.04 * (i - startBin) + 0.30 * std::max (0, i - late)); };
         for (int b = 0; b < kNumBands; ++b)
         {
             double* h = &H.e[(size_t) b * (size_t) bins];
-            pre[0] = 0; for (int i = 0; i < bins; ++i) pre[(size_t) i + 1] = pre[(size_t) i] + h[i];
+            const double k = 6.0 * std::log (10.0) / std::max (0.02, res->measuredT60[(size_t) b]) * res->histBinSec;   // per bin
+            pre[0] = 0;
+            for (int i = 0; i < bins; ++i) { ratio[(size_t) i] = h[i] * std::exp (std::min (60.0, k * (i - from))); pre[(size_t) i + 1] = pre[(size_t) i] + ratio[(size_t) i]; }
             for (int i = from; i < bins; ++i)
             {
-                const int w = (int) (0.04 * (i - startBin));
+                const int w = halfWidth (i);
                 if (w < 1) continue;
                 const int lo = std::max (from, i - w), hi = std::min (bins - 1, i + w);
-                h[i] = (pre[(size_t) hi + 1] - pre[(size_t) lo]) / (hi - lo + 1);
+                h[i] = (pre[(size_t) hi + 1] - pre[(size_t) lo]) / (hi - lo + 1) * std::exp (-std::min (60.0, k * (i - from)));
+            }
+        }
+        // the same for the direction statistics (only their distribution within a time slot matters)
+        const int step = std::max (1, (int) std::lround (res->dirBinSec / res->histBinSec));
+        std::vector<double> col ((size_t) dirBins + 1);
+        for (int j = 0; j < 64; ++j)
+        {
+            col[0] = 0; for (int q = 0; q < dirBins; ++q) col[(size_t) q + 1] = col[(size_t) q] + H.d[(size_t) q * 64 + (size_t) j];
+            for (int q = from / step; q < dirBins; ++q)
+            {
+                const int w = halfWidth (q * step) / step; if (w < 1) continue;
+                const int lo = std::max (from / step, q - w), hi = std::min (dirBins - 1, q + w);
+                H.d[(size_t) q * 64 + (size_t) j] = (col[(size_t) hi + 1] - col[(size_t) lo]) / (hi - lo + 1);
             }
         }
     }
