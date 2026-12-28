@@ -173,6 +173,14 @@ build core/CMakeFiles/cbr2.dir/src/json.cpp.o: CXX_COMPILER__cbr2_unscanned_Rele
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
 
+build core/CMakeFiles/cbr2.dir/src/preview.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/preview.cpp || cmake_object_order_depends_target_cbr2
+  DEFINES = -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2.dir/src/preview.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -Wno-misleading-indentation
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2.dir/src
+
 build core/CMakeFiles/cbr2.dir/src/project.cpp.o: CXX_COMPILER__cbr2_unscanned_Release /home/user/cb-reflection/core/src/project.cpp || cmake_object_order_depends_target_cbr2
   DEFINES = -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2.dir/src/project.cpp.o.d
@@ -229,7 +237,7 @@ build core/CMakeFiles/cbr2.dir/src/spectral.cpp.o: CXX_COMPILER__cbr2_unscanned_
 #############################################
 # Link the static library core/libcbr2.a
 
-build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o core/CMakeFiles/cbr2.dir/src/capture.cpp.o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o core/CMakeFiles/cbr2.dir/src/design.cpp.o core/CMakeFiles/cbr2.dir/src/edit.cpp.o core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o core/CMakeFiles/cbr2.dir/src/json.cpp.o core/CMakeFiles/cbr2.dir/src/project.cpp.o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o core/CMakeFiles/cbr2.dir/src/scenes.cpp.o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o || core/libcbr2_mysofa.a
+build core/libcbr2.a: CXX_STATIC_LIBRARY_LINKER__cbr2_Release core/CMakeFiles/cbr2.dir/src/acoustics.cpp.o core/CMakeFiles/cbr2.dir/src/ambisonics.cpp.o core/CMakeFiles/cbr2.dir/src/analysis.cpp.o core/CMakeFiles/cbr2.dir/src/audiofile.cpp.o core/CMakeFiles/cbr2.dir/src/capture.cpp.o core/CMakeFiles/cbr2.dir/src/convolver.cpp.o core/CMakeFiles/cbr2.dir/src/design.cpp.o core/CMakeFiles/cbr2.dir/src/edit.cpp.o core/CMakeFiles/cbr2.dir/src/fft.cpp.o core/CMakeFiles/cbr2.dir/src/filters.cpp.o core/CMakeFiles/cbr2.dir/src/hrtf.cpp.o core/CMakeFiles/cbr2.dir/src/json.cpp.o core/CMakeFiles/cbr2.dir/src/preview.cpp.o core/CMakeFiles/cbr2.dir/src/project.cpp.o core/CMakeFiles/cbr2.dir/src/receiver.cpp.o core/CMakeFiles/cbr2.dir/src/room_render.cpp.o core/CMakeFiles/cbr2.dir/src/room_sim.cpp.o core/CMakeFiles/cbr2.dir/src/scenes.cpp.o core/CMakeFiles/cbr2.dir/src/spectral.cpp.o || core/libcbr2_mysofa.a
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = core/CMakeFiles/cbr2.dir
   POST_BUILD = :
@@ -421,6 +429,22 @@ build core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o: CXX_COMPILER__cbr2-t
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
   OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
 
+build core/CMakeFiles/cbr2-tests.dir/tests/test_preview.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_preview.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_preview.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
+build core/CMakeFiles/cbr2-tests.dir/tests/test_project.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_project.cpp || cmake_object_order_depends_target_cbr2-tests
+  DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
+  DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_project.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fPIE
+  INCLUDES = -I/home/user/cb-reflection/core/include -I/home/user/cb-reflection/third_party/libmysofa/src/hrtf -I/home/user/cb-reflection/build/core/mysofa_gen
+  OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir
+  OBJECT_FILE_DIR = core/CMakeFiles/cbr2-tests.dir/tests
+
 build core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o: CXX_COMPILER__cbr2-tests_unscanned_Release /home/user/cb-reflection/core/tests/test_room.cpp || cmake_object_order_depends_target_cbr2-tests
   DEFINES = -DCBR2_DATA_DIR=\"/home/user/cb-reflection/data\" -DCBR2_HAVE_SOFA=1
   DEP_FILE = core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o.d
@@ -437,7 +461,7 @@ build core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o: CXX_COMPILER__cbr2-t
 #############################################
 # Link the executable core/cbr2-tests
 
-build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
+build core/cbr2-tests: CXX_EXECUTABLE_LINKER__cbr2-tests_Release core/CMakeFiles/cbr2-tests.dir/tests/main.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_acoustics.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_analysis.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_audiofile.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_capture.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_convolver.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_design.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_edit.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_fft.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_json.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_preview.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_project.cpp.o core/CMakeFiles/cbr2-tests.dir/tests/test_room.cpp.o | core/libcbr2.a core/libcbr2_mysofa.a /usr/lib/x86_64-linux-gnu/libz.so || core/libcbr2.a core/libcbr2_mysofa.a
   FLAGS = -O3 -DNDEBUG
   LINK_LIBRARIES = core/libcbr2.a  core/libcbr2_mysofa.a  /usr/lib/x86_64-linux-gnu/libz.so  -lm
   OBJECT_DIR = core/CMakeFiles/cbr2-tests.dir

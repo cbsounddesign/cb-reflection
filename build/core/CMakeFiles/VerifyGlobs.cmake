@@ -17,6 +17,7 @@ set(OLD_GLOB
   "/home/user/cb-reflection/core/src/filters.cpp"
   "/home/user/cb-reflection/core/src/hrtf.cpp"
   "/home/user/cb-reflection/core/src/json.cpp"
+  "/home/user/cb-reflection/core/src/preview.cpp"
   "/home/user/cb-reflection/core/src/project.cpp"
   "/home/user/cb-reflection/core/src/receiver.cpp"
   "/home/user/cb-reflection/core/src/room_render.cpp"
@@ -42,6 +43,8 @@ set(OLD_GLOB
   "/home/user/cb-reflection/core/tests/test_edit.cpp"
   "/home/user/cb-reflection/core/tests/test_fft.cpp"
   "/home/user/cb-reflection/core/tests/test_json.cpp"
+  "/home/user/cb-reflection/core/tests/test_preview.cpp"
+  "/home/user/cb-reflection/core/tests/test_project.cpp"
   "/home/user/cb-reflection/core/tests/test_room.cpp"
   )
 if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")

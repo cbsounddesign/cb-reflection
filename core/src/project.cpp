@@ -492,6 +492,11 @@ BuiltIr IrBuilder::build (const ProjectState& stateIn, double sampleRate, const 
         }
     }
     for (auto& c : out.ir.ch) for (auto& v : c) if (! std::isfinite (v)) v = 0.0f;
+    // output names (for exports and displays)
+    if (out.numOutputs == 1) out.channelNames = { "M" };
+    else if (out.numOutputs == 2) out.channelNames = { "L", "R" };
+    else if (st.source == IrSource::Space && st.space.mic == "surround51" && out.numOutputs == 5) out.channelNames = { "L", "R", "C", "Ls", "Rs" };
+    else for (int i = 0; i < out.numOutputs; ++i) out.channelNames.push_back ((st.source == IrSource::Space && st.space.mic.rfind ("ambi", 0) == 0 ? "ACN " : "Ch ") + std::to_string (st.source == IrSource::Space && st.space.mic.rfind ("ambi", 0) == 0 ? i : i + 1));
     return out;
 }
 

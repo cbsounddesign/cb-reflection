@@ -75,6 +75,7 @@ bool ReflectionProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 void ReflectionProcessor::prepareToPlay (double sr, int block)
 {
     prepared = false;
+    cancelCapture();                  // a sweep made for another sample rate is worthless
     sampleRate = sr; maxBlock = juce::jmax (16, block);
     convSetup.numInputs = 2; convSetup.numOutputs = juce::jmax (2, getTotalNumOutputChannels()); convSetup.maxBlockSize = maxBlock; convSetup.useBackgroundThread = true;
     convolver = std::make_unique<Convolver> (convSetup);
@@ -131,7 +132,7 @@ void ReflectionProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
                 for (int c = 0; c < numOut; ++c) buffer.getWritePointer (c)[i] = (capSettings.trueStereo ? ((c == 0 && ! right) || (c == 1 && right)) : c < 2) ? s : 0.0f;
             }
             capPos.store (pos);
-            if (pos >= capTotal) { capState.store (CaptureState::Processing); captureFinished.store (true); notify(); }
+            if (pos >= capTotal) { auto expected = CaptureState::Running; if (capState.compare_exchange_strong (expected, CaptureState::Processing)) { captureFinished.store (true); notify(); } }
             return;
         }
     }
@@ -447,6 +448,8 @@ bool ReflectionProcessor::startCapture (const CaptureSettings& cs)
     if (! prepared.load() || capState.load() == CaptureState::Running || capState.load() == CaptureState::Processing) return false;
     CaptureSettings s = cs; s.sweep.sampleRate = sampleRate.load();
     s.repeats = juce::jlimit (1, 16, s.repeats); s.inputChannels = juce::jlimit (1, 2, juce::jmin (s.inputChannels, juce::jmax (1, getTotalNumInputChannels())));
+    if (getTotalNumOutputChannels() < 2) s.trueStereo = false;
+    if (s.loopbackCalibration) { s.repeats = 1; s.trueStereo = false; s.inputChannels = 1; }
     auto sweep = makeSweep (s.sweep);
     if (sweep.size() < 64) return false;
     const int takes = s.repeats * (s.trueStereo ? 2 : 1);
@@ -479,10 +482,13 @@ void ReflectionProcessor::finishCapture()
     {
         const std::vector<float> first (rec[0].begin(), rec[0].begin() + takeLen);
         const int lat = estimateLatency (first, s.sweep);
-        captureLatencySamples = juce::jmax (0, lat); res->latencySamples = lat;
-        res->message = "Loopback latency: " + juce::String (lat) + " samples (" + juce::String (1000.0 * lat / sr, 2) + " ms)";
+        // keep the last measurement: a calibration run only adds its message
+        { const juce::ScopedLock l (capResultLock); if (capResult != nullptr) *res = *capResult; }
+        res->latencySamples = lat;
+        if (lat > 0) { captureLatencySamples = lat; res->message = "Loopback latency: " + juce::String (lat) + " samples (" + juce::String (1000.0 * lat / sr, 2) + " ms)"; }
+        else res->message = "No loopback signal found. Connect an output directly to an input and try again.";
         { const juce::ScopedLock l (capResultLock); capResult = res; }
-        capState = CaptureState::Done; changes.sendChangeMessage(); return;
+        capState = lat > 0 ? CaptureState::Done : CaptureState::Failed; changes.sendChangeMessage(); return;
     }
     std::vector<std::vector<float>> irs; double thd = 0, pnr = 1e9; juce::StringArray warnings;
     const int latency = captureLatencySamples.load(), keep = (int) (0.002 * sr);
@@ -495,10 +501,13 @@ void ReflectionProcessor::finishCapture()
                 const size_t start = (size_t) (r * speakers + sp) * (size_t) takeLen;
                 takes.emplace_back (rec[(size_t) in].begin() + (long) start, rec[(size_t) in].begin() + (long) (start + (size_t) takeLen));
             }
-            AudioBuffer raw (1, takeLen, sr); raw.ch[0] = takes[0]; res->rawTakes.push_back (std::move (raw));
+            for (auto& t : takes)
+            {
+                const auto lv = checkLevel (t.data(), (int) t.size());
+                res->clipped = res->clipped || lv.clipped; res->tooQuiet = res->tooQuiet || lv.tooQuiet;
+                AudioBuffer raw (1, takeLen, sr); raw.ch[0] = t; res->rawTakes.push_back (std::move (raw));
+            }
             const auto avg = takes.size() > 1 ? averageSweeps (takes) : takes[0];
-            const auto lv = checkLevel (avg.data(), (int) avg.size());
-            res->clipped = res->clipped || lv.clipped; res->tooQuiet = res->tooQuiet || lv.tooQuiet;
             auto d = deconvolveSweep (avg, s.sweep);
             if (d.ir.empty()) { ok = false; break; }
             thd = juce::jmax (thd, d.thdPercent); pnr = juce::jmin (pnr, d.peakToNoiseDb);
@@ -517,12 +526,12 @@ void ReflectionProcessor::finishCapture()
     size_t len = 0; for (auto& v : irs) len = juce::jmax (len, v.size());
     res->ir.sampleRate = sr; for (auto& v : irs) { v.resize (len, 0.0f); res->ir.ch.push_back (std::move (v)); }
     res->thdPercent = thd; res->peakToNoiseDb = pnr;
-    res->message = res->clipped ? "The recording clipped – lower the input gain or the sweep level and measure again."
-                 : res->tooQuiet ? "The recording is very quiet – raise the playback level or the input gain."
+    res->message = res->clipped ? "The recording clipped - lower the input gain or the sweep level and measure again."
+                 : res->tooQuiet ? "The recording is very quiet - raise the playback level or the input gain."
                  : warnings.joinIntoString (" ");
     { const juce::ScopedLock l (capResultLock); capResult = res; }
     capState = CaptureState::Done;
-    setFileIr (res->ir, "Measurement " + juce::Time::getCurrentTime().formatted ("%Y-%m-%d %H.%M.%S"));
+    changes.sendChangeMessage();      // the Capture page offers "Use as impulse response" (message thread, with calibration)
 }
 
 // ---- session ----------------------------------------------------------------------------------
