@@ -8,8 +8,10 @@ everything else is marked.
 1. **Nobody has listened to it yet.** The whole engine was built and checked on a Linux machine without audio
    output. Physics and signal integrity are verified by measurement (below); whether it *sounds* right – tone of the
    presets, naturalness of the tail, binaural image – needs ears. This is the first thing to do.
-2. **Only Linux was built and run** (VST3, LV2, standalone app). macOS (AU, VST3, app), iPad (app, AUv3) and Windows
-   are configured in CMake and CI but have never been compiled. Expect small compile fixes there, especially MSVC.
+2. **Built on every platform, but not yet used on any.** CI compiles macOS (AU, VST3, app), Windows (VST3, app),
+   Linux (VST3, LV2, app) and iPad (app, AUv3). The AU passes auval, the VST3 passes pluginval on macOS and Linux, and
+   the processor test passes on macOS, Windows and Linux. The iPad build is unsigned, for the simulator, and has only
+   been compiled, never started. No build has been opened in a DAW or on a real device.
 3. **Plugin identity is provisional**: bundle id `de.cbsound.cbreflection2`, manufacturer code `Cbsd`, plugin code
    `Cbr2`, LV2 URI `https://cbsound.de/plugins/cb-reflection-2`. If these should match an existing product, change
    them in `plugin/CMakeLists.txt` **before** the first release – afterwards never again.
@@ -32,13 +34,13 @@ everything else is marked.
 | Plugin: 4 pages, undo/redo with drag grouping, A/B, 30 room scenes + design presets, own scenes, audition sounds (6 synthesised + own file), loudness-matched compare, top and side view, material per surface, session save/restore, automation | done | `cbr-plugin-test` passes; every page rendered by `cbr-screenshots` and inspected |
 | Realtime rules | done by design | audio thread uses atomics, try-locks and pre-allocated buffers only; not yet proven with RealtimeSanitizer (needs clang 20) |
 | Fuzzing | done | JSON, recipes, audio files, calibration files: clean. SOFA: no memory errors in 250 000 runs, but the third-party HDF5 reader leaks ~1 kB on some malformed files and has integer UB on hostile input |
-| CI | written, never run | `.github/workflows/ci.yml` – needs its first run on GitHub |
+| CI | done | `.github/workflows/ci.yml`: all ten jobs pass |
 
 ## Not verified
 
 * All mouse and touch interaction (drags, menus, prompts, file choosers). Pages were rendered, not operated.
 * A real measurement with loudspeaker and microphone; the Capture page in a host.
-* pluginval, auval, AUv3 in a host, any DAW.
+* Any DAW, AUv3 in a host, the app on a real iPad, pluginval on Windows.
 * Layout of Edit/Design/Capture at the smallest and largest window size (they scale uniformly, Space was checked).
 * Sample rates other than 44.1 / 48 / 96 kHz in the plugin.
 
