@@ -30,7 +30,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/home/user/cb-reflection/build/core/CMakeFiles/cmake.verify_globs")
 endif()
 
-# CBR2_TESTS at core/CMakeLists.txt:36 (file)
+# CBR2_TESTS at core/CMakeLists.txt:43 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/tests/*.cpp")
 set(OLD_GLOB
   "/home/user/cb-reflection/core/tests/main.cpp"
@@ -52,7 +52,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/home/user/cb-reflection/build/core/CMakeFiles/cmake.verify_globs")
 endif()
 
-# CBR2_TOOLS at core/CMakeLists.txt:43 (file)
+# CBR2_TOOLS at core/CMakeLists.txt:50 (file)
 file(GLOB NEW_GLOB LIST_DIRECTORIES true "/home/user/cb-reflection/core/tools/*.cpp")
 set(OLD_GLOB
   "/home/user/cb-reflection/core/tools/cbr2-bench-convolver.cpp"

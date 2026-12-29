@@ -23,7 +23,11 @@ if(ZLIB_FOUND AND EXISTS ${CMAKE_SOURCE_DIR}/third_party/libmysofa/src/hrtf/read
     ${MS}/hrtf/reader.c ${MS}/hdf/superblock.c ${MS}/hdf/dataobject.c ${MS}/hdf/btree.c ${MS}/hdf/fractalhead.c
     ${MS}/hdf/gunzip.c ${MS}/hdf/gcol.c ${MS}/hrtf/check.c ${MS}/hrtf/spherical.c ${MS}/hrtf/tools.c)
   target_include_directories(cbr2_mysofa PUBLIC ${MS}/hrtf ${CMAKE_BINARY_DIR}/mysofa_gen PRIVATE ${MS})
-  target_link_libraries(cbr2_mysofa PUBLIC ZLIB::ZLIB)
+  if(CMAKE_SYSTEM_NAME STREQUAL "iOS")   # by name: the found path is tied to the device SDK and breaks simulator builds
+    target_link_libraries(cbr2_mysofa PUBLIC z)
+  else()
+    target_link_libraries(cbr2_mysofa PUBLIC ZLIB::ZLIB)
+  endif()
   if(NOT MSVC)
     target_compile_options(cbr2_mysofa PRIVATE -w)
     target_link_libraries(cbr2_mysofa PUBLIC m)
